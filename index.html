@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Uplook: Look up. Your world lights up.</title>
+  <meta name="description" content="Uplook turns real-life habits into Glow. Meet Lucilla, a little star whose world shines when you look up from your phone and dims when you doomscroll.">
+  <meta name="theme-color" content="#A7DBF6">
+  <meta property="og:title" content="Uplook: Look up. Your world lights up.">
+  <meta property="og:description" content="Real-life habits earn Glow. Glow unlocks the apps you choose to guard. Meet Lucilla.">
+  <meta property="og:image" content="assets/img/app-icon.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/img/app-icon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/Rubik-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/img/lucilla-happy.webp" as="image">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- Shared shapes -->
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="cloud" viewBox="0 0 120 56"><path d="M24 54h76a20 20 0 0 0 2-40 26 26 0 0 0-48-6A20 20 0 0 0 22 22a16 16 0 0 0 2 32z"/></symbol>
+    <symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></symbol>
+  </svg>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Uplook home">
+      <img src="assets/img/app-icon.png" alt="" width="36" height="36">
+      <span>Uplook</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#download">Get Uplook</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero scene scene-day" aria-labelledby="hero-title">
+      <div class="sky" data-depth="0"></div>
+      <div class="sun" data-depth="0.15"><span class="rays"></span></div>
+      <div class="clouds" data-depth="0.3">
+        <svg class="cloud c1"><use href="#cloud"/></svg>
+        <svg class="cloud c2"><use href="#cloud"/></svg>
+        <svg class="cloud c3"><use href="#cloud"/></svg>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow reveal-load" style="--d:0">A tiny star who loves it when you look up</p>
+        <h1 id="hero-title" class="headline">
+          <span class="word" style="--d:1">Look</span>
+          <span class="word" style="--d:2">up.</span>
+          <br>
+          <span class="word" style="--d:3">Your</span>
+          <span class="word" style="--d:4">world</span>
+          <span class="word glow-word" style="--d:5">lights up.</span>
+        </h1>
+        <p class="lede reveal-load" style="--d:6">Real-life habits earn Glow. Glow unlocks the apps you choose to guard. And Lucilla’s world shines brighter every time you put the phone down.</p>
+        <div class="hero-ctas reveal-load" style="--d:7">
+          <a class="btn btn-primary" href="#download">Coming soon to the App Store</a>
+          <a class="btn btn-white" href="#story">See how it feels</a>
+        </div>
+      </div>
+
+      <div class="ground" data-depth="0.5">
+        <svg class="hill back" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 Q340 10 760 100 T1440 70 V320 H0Z"/></svg>
+        <span class="bush b1"></span><span class="bush b2"></span><span class="bush b3"></span><span class="bush b4"></span>
+        <svg class="hill front" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230 Q720 10 1440 230 V320 H0Z"/></svg>
+        <span class="flower f1"></span><span class="flower f2"></span><span class="flower f3"></span>
+      </div>
+
+      <button class="lucilla-stage" type="button" aria-label="Say hi to Lucilla">
+        <span class="lucilla-shadow"></span>
+        <img class="lucilla lucilla-idle" src="assets/img/lucilla-happy.webp" alt="Lucilla, a smiling yellow star with a glowing heart" width="520" height="587">
+        <img class="lucilla lucilla-cheer" src="assets/img/lucilla-cheer.webp" alt="" width="520" height="587">
+        <span class="burst" aria-hidden="true"></span>
+      </button>
+
+      <div class="float-pill p-glow" data-depth="0.8">
+        <img src="assets/img/icon-coin.webp" alt="" width="28" height="28"><b>+25</b> Glow
+      </div>
+      <div class="float-pill p-streak" data-depth="0.9">
+        <img src="assets/img/icon-flame.webp" alt="" width="28" height="28"><b>12</b> day streak
+      </div>
+      <div class="float-pill p-heart" data-depth="0.7">
+        <img src="assets/img/icon-heart.webp" alt="" width="28" height="28"><span class="hearts"><i></i><i></i><i></i><i></i><i class="dim"></i></span>
+      </div>
+
+      <a class="scroll-hint" href="#story" aria-label="Scroll down">
+        <span class="mouse"><span></span></span>
+      </a>
+    </section>
+
+    <!-- SCROLL STORY -->
+    <section class="story" id="story" aria-label="Lucilla’s day">
+      <div class="story-sticky scene">
+        <div class="sky"></div>
+        <div class="sun"><span class="rays"></span></div>
+        <div class="moon"></div>
+        <div class="stars" aria-hidden="true">
+          <svg style="--x:12%;--y:18%;--s:14px"><use href="#sparkle"/></svg>
+          <svg style="--x:28%;--y:34%;--s:9px"><use href="#sparkle"/></svg>
+          <svg style="--x:45%;--y:12%;--s:12px"><use href="#sparkle"/></svg>
+          <svg style="--x:63%;--y:28%;--s:8px"><use href="#sparkle"/></svg>
+          <svg style="--x:72%;--y:9%;--s:13px"><use href="#sparkle"/></svg>
+          <svg style="--x:88%;--y:38%;--s:10px"><use href="#sparkle"/></svg>
+          <svg style="--x:6%;--y:46%;--s:8px"><use href="#sparkle"/></svg>
+          <svg style="--x:94%;--y:16%;--s:9px"><use href="#sparkle"/></svg>
+        </div>
+        <div class="clouds">
+          <svg class="cloud c1"><use href="#cloud"/></svg>
+          <svg class="cloud c2"><use href="#cloud"/></svg>
+        </div>
+        <div class="ground">
+          <svg class="hill back" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 Q340 10 760 100 T1440 70 V320 H0Z"/></svg>
+          <span class="bush b1"></span><span class="bush b2"></span><span class="bush b3"></span><span class="bush b4"></span>
+          <svg class="hill front" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230 Q720 10 1440 230 V320 H0Z"/></svg>
+        </div>
+
+        <div class="story-mascot" aria-hidden="true">
+          <span class="lucilla-shadow"></span>
+          <img class="pose" data-pose="0" src="assets/img/lucilla-happy.webp" alt="" width="520" height="587" loading="lazy">
+          <img class="pose" data-pose="1" src="assets/img/lucilla-phone.webp" alt="" width="520" height="587" loading="lazy">
+          <img class="pose" data-pose="2" src="assets/img/lucilla-rotting.webp" alt="" width="520" height="587" loading="lazy">
+          <img class="pose" data-pose="3" src="assets/img/lucilla-cheer.webp" alt="" width="520" height="587" loading="lazy">
+          <span class="burst big"></span>
+        </div>
+
+        <div class="story-meter" aria-hidden="true">
+          <span class="meter-label">Screen time today</span>
+          <span class="meter-value">0h 00m</span>
+        </div>
+
+        <ol class="story-captions">
+          <li data-step="0"><span class="step-kicker">7:30 am</span><h2>This is Lucilla.</h2><p>Her little world runs on one thing: your attention to real life.</p></li>
+          <li data-step="1"><span class="step-kicker">1:15 pm</span><h2>“Just one more video.”</h2><p>Then another. The sky starts to fade.</p></li>
+          <li data-step="2"><span class="step-kicker">11:48 pm</span><h2>Every endless scroll dims her world.</h2><p>The hills go grey. Lucilla runs out of glow. You’ve felt this too.</p></li>
+          <li data-step="3"><span class="step-kicker">Right now</span><h2>Look up, and it all lights back up.</h2><p>A walk, a chapter, ten focused minutes. Every real-life habit earns Glow and brings her sun back.</p></li>
+        </ol>
+        <div class="story-rail" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <p class="eyebrow reveal">How it works</p>
+        <h2 id="how-title" class="section-title reveal" style="--d:1">A fair trade with your phone.</h2>
+        <p class="section-lede reveal" style="--d:2">No guilt trips, no hard bans. Just a simple loop that makes real life the easiest way to earn screen time.</p>
+
+        <div class="how-grid">
+          <svg class="how-path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M60 60 C 250 -10, 330 130, 500 60 S 760 -10, 940 60"/></svg>
+          <article class="how-card reveal" style="--d:1">
+            <span class="how-num">1</span>
+            <img src="assets/img/icon-sneaker.webp" alt="" width="88" height="88" loading="lazy">
+            <h3>Do something real</h3>
+            <p>Walk, read, stretch, drink water, focus. Pick habits that fit you, or make your own.</p>
+          </article>
+          <article class="how-card reveal" style="--d:2">
+            <span class="how-num">2</span>
+            <img src="assets/img/icon-coin.webp" alt="" width="88" height="88" loading="lazy">
+            <h3>Earn Glow</h3>
+            <p>1 Glow per focused minute. 10 Glow for every 1,000 steps. Lucilla lights up as you go.</p>
+          </article>
+          <article class="how-card reveal" style="--d:3">
+            <span class="how-num">3</span>
+            <img src="assets/img/icon-lock-open.webp" alt="" width="88" height="88" loading="lazy">
+            <h3>Unlock on purpose</h3>
+            <p>Guarded apps open with a calm pause. Spend Glow to unlock them for a while, by choice and not by habit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HABIT MARQUEE -->
+    <section class="marquee-wrap" aria-label="Habits you can track">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span class="chip"><img src="assets/img/icon-book.webp" alt="" width="36" height="36">Read 20 min</span>
+          <span class="chip"><img src="assets/img/icon-sneaker.webp" alt="" width="36" height="36">Walk 5,000 steps</span>
+          <span class="chip"><img src="assets/img/icon-yoga-mat.webp" alt="" width="36" height="36">Stretch</span>
+          <span class="chip"><img src="assets/img/icon-stopwatch.webp" alt="" width="36" height="36">Deep focus</span>
+          <span class="chip"><img src="assets/img/icon-pencil.webp" alt="" width="36" height="36">Journal</span>
+          <span class="chip"><img src="assets/img/icon-people.webp" alt="" width="36" height="36">See a friend</span>
+          <span class="chip"><img src="assets/img/icon-bed.webp" alt="" width="36" height="36">Phone-free bedtime</span>
+          <span class="chip"><img src="assets/img/icon-sun-grass.webp" alt="" width="36" height="36">Go outside</span>
+        </div>
+      </div>
+      <div class="marquee reverse">
+        <div class="marquee-track">
+          <span class="chip"><img src="assets/img/icon-camera.webp" alt="" width="36" height="36">Photo check-in</span>
+          <span class="chip"><img src="assets/img/icon-heart.webp" alt="" width="36" height="36">Call family</span>
+          <span class="chip"><img src="assets/img/icon-hourglass.webp" alt="" width="36" height="36">Study session</span>
+          <span class="chip"><img src="assets/img/icon-gift.webp" alt="" width="36" height="36">+50 Glow on day 7</span>
+          <span class="chip"><img src="assets/img/icon-flame.webp" alt="" width="36" height="36">Keep the streak</span>
+          <span class="chip"><img src="assets/img/icon-phone-moon.webp" alt="" width="36" height="36">No phone after 11</span>
+          <span class="chip"><img src="assets/img/icon-shield.webp" alt="" width="36" height="36">Guard short videos</span>
+          <span class="chip"><img src="assets/img/icon-widgets.webp" alt="" width="36" height="36">Widgets &amp; Live Activities</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES BENTO -->
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <p class="eyebrow reveal">Features</p>
+        <h2 id="features-title" class="section-title reveal" style="--d:1">Small rituals. Big glow.</h2>
+
+        <div class="bento">
+          <article class="tile tile-focus reveal" style="--d:1">
+            <div class="tile-text">
+              <h3>Focus sessions</h3>
+              <p>Start a timer, put the phone face down, and earn 1 Glow for every focused minute. One short break included.</p>
+            </div>
+            <div class="focus-ring" aria-hidden="true">
+              <div class="ring"><span class="ring-time">25:00</span><span class="ring-sub">+25 Glow</span></div>
+              <img src="assets/img/lucilla-zen.webp" alt="" width="520" height="587" loading="lazy">
+            </div>
+          </article>
+
+          <article class="tile tile-guard reveal" style="--d:2">
+            <div class="tile-text">
+              <h3>Guard the apps you choose</h3>
+              <p>Built on Apple’s Screen Time. A gentle pause before the feed, so you can change your mind.</p>
+            </div>
+            <div class="pause-card" aria-hidden="true">
+              <img src="assets/img/icon-shield.webp" alt="" width="56" height="56" loading="lazy">
+              <b>Take a breath</b>
+              <span class="pause-count">10</span>
+              <span class="pause-bar"><i></i></span>
+            </div>
+          </article>
+
+          <article class="tile tile-streak reveal" style="--d:3">
+            <div class="tile-text">
+              <h3>Streaks that reward you</h3>
+              <p>Every 7th day adds a +50 Glow bonus.</p>
+            </div>
+            <div class="week" aria-hidden="true">
+              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span class="gift"><img src="assets/img/icon-gift.webp" alt="" width="26" height="26" loading="lazy"></span>
+            </div>
+          </article>
+
+          <article class="tile tile-steps reveal" style="--d:2">
+            <img class="tile-icon" src="assets/img/icon-sneaker.webp" alt="" width="64" height="64" loading="lazy">
+            <h3><span class="count" data-to="6420">0</span> steps</h3>
+            <p>Read from your iPhone and Apple Watch. Every 1,000 steps earns 10 Glow.</p>
+          </article>
+
+          <article class="tile tile-photo reveal" style="--d:3">
+            <img class="tile-icon" src="assets/img/icon-camera.webp" alt="" width="64" height="64" loading="lazy">
+            <h3>Photo check-ins</h3>
+            <p>Snap your book or your run. Checked on your iPhone, never uploaded.</p>
+          </article>
+
+          <article class="tile tile-widgets reveal" style="--d:4">
+            <div class="tile-text">
+              <h3>Widgets &amp; Live Activities</h3>
+              <p>Lucilla on your Home Screen, your Focus timer on the Lock Screen and in the Dynamic Island.</p>
+            </div>
+            <div class="island" aria-hidden="true">
+              <img src="assets/img/lucilla-zen.webp" alt="" width="520" height="587" loading="lazy">
+              <span class="island-text">Focus</span>
+              <span class="island-time">18:42</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHONE SHOWCASE -->
+    <section class="section showcase" aria-labelledby="showcase-title">
+      <div class="container showcase-grid">
+        <div class="showcase-copy">
+          <p class="eyebrow reveal">A living Home</p>
+          <h2 id="showcase-title" class="section-title reveal" style="--d:1">Your day, as a little world.</h2>
+          <p class="section-lede reveal" style="--d:2">Lucilla’s sky follows how your day is going: bright when you’re present, dusky as a gentle warning, starry for focus and late nights.</p>
+          <ul class="checks">
+            <li class="reveal" style="--d:3">Four worlds to pick from</li>
+            <li class="reveal" style="--d:4">Weekly screen-time trend at a glance</li>
+            <li class="reveal" style="--d:5">Daily challenges with bonus Glow</li>
+            <li class="reveal" style="--d:6">Gentle, Balanced or Firm: you set the pace</li>
+          </ul>
+        </div>
+
+        <div class="phone-wrap" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="island-notch"></div>
+              <div class="mini-scene scene">
+                <div class="sky"></div>
+                <div class="sun"></div>
+                <div class="clouds"><svg class="cloud c1"><use href="#cloud"/></svg></div>
+                <div class="ground">
+                  <svg class="hill back" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 110 Q340 10 760 100 T1440 70 V320 H0Z"/></svg>
+                  <svg class="hill front" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 230 Q720 10 1440 230 V320 H0Z"/></svg>
+                </div>
+                <div class="mini-pills">
+                  <span><img src="assets/img/icon-coin.webp" alt="" width="18" height="18">248</span>
+                  <span><img src="assets/img/icon-flame.webp" alt="" width="18" height="18">12</span>
+                </div>
+                <img class="mini-lucilla" src="assets/img/lucilla-happy.webp" alt="" width="520" height="587" loading="lazy">
+              </div>
+              <div class="mini-cards">
+                <div class="mini-card">
+                  <span class="mini-label">Screen time</span>
+                  <b>1h 52m</b>
+                  <span class="mini-good">↓ 38% vs last week</span>
+                </div>
+                <div class="mini-row">
+                  <div class="mini-card small"><img src="assets/img/icon-sneaker.webp" alt="" width="30" height="30"><b>6,420</b><span class="mini-label">steps</span></div>
+                  <div class="mini-card small"><img src="assets/img/icon-stopwatch.webp" alt="" width="30" height="30"><b>45 min</b><span class="mini-label">focus</span></div>
+                </div>
+                <div class="mini-card habit">
+                  <img src="assets/img/icon-book.webp" alt="" width="34" height="34">
+                  <span><b>Read 20 min</b><span class="mini-label">+20 Glow</span></span>
+                  <span class="tick">✓</span>
+                </div>
+              </div>
+              <div class="mini-tabbar"><i></i><i></i><span class="mini-focus"></span><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="phone-glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="section calc" aria-labelledby="calc-title">
+      <div class="container calc-card reveal">
+        <h2 id="calc-title" class="calc-title">How much of your year lives on your phone?</h2>
+        <label class="calc-label" for="hours">I’m on my phone about <b><output id="hours-out" for="hours">4</output> hours</b> a day.</label>
+        <input id="hours" type="range" min="1" max="10" step="0.5" value="4">
+        <div class="calc-result" aria-live="polite">
+          <span class="calc-days" id="days">61</span>
+          <span class="calc-unit">days a year</span>
+        </div>
+        <p class="calc-hope">Win back even a third and that’s <b id="back">20 days</b> of real life. Lucilla would love that.</p>
+        <p class="calc-note">Estimate: hours × 365 ÷ 24</p>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section class="section privacy-band" id="privacy" aria-labelledby="privacy-title">
+      <div class="night-stars" aria-hidden="true"></div>
+      <div class="container privacy-grid">
+        <div>
+          <p class="eyebrow light reveal">Privacy</p>
+          <h2 id="privacy-title" class="section-title light reveal" style="--d:1">Everything stays on your iPhone.</h2>
+          <p class="section-lede light reveal" style="--d:2">No account. No tracking. No ads. Uplook doesn’t even run a server that could collect your data.</p>
+          <a class="btn btn-white reveal" style="--d:3" href="privacy.html">Read the Privacy Policy</a>
+        </div>
+        <ul class="privacy-points">
+          <li class="reveal" style="--d:1"><img src="assets/img/icon-shield.webp" alt="" width="48" height="48" loading="lazy"><div><b>Screen Time stays private</b><span>Apple gives Uplook sealed tokens, not app names. We never see what you use.</span></div></li>
+          <li class="reveal" style="--d:2"><img src="assets/img/icon-sneaker.webp" alt="" width="48" height="48" loading="lazy"><div><b>Steps only</b><span>Read-only step count from Apple Health. Nothing is written, nothing is shared.</span></div></li>
+          <li class="reveal" style="--d:3"><img src="assets/img/icon-camera.webp" alt="" width="48" height="48" loading="lazy"><div><b>Photos never leave</b><span>Check-in photos are checked on-device with Apple’s Vision.</span></div></li>
+          <li class="reveal" style="--d:4"><img src="assets/img/icon-heart.webp" alt="" width="48" height="48" loading="lazy"><div><b>Delete app, delete data</b><span>Your habits and Glow live in the app. Removing it removes them.</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <p class="eyebrow reveal">FAQ</p>
+        <h2 id="faq-title" class="section-title reveal" style="--d:1">Good questions.</h2>
+        <div class="faq-list">
+          <details class="reveal" style="--d:1">
+            <summary>Who is Lucilla?</summary>
+            <p>A small yellow star with a glowing heart. She lives on a hill in your app, and her world brightens when you spend time on real life and dims when the scrolling takes over. She never scolds; she just glows.</p>
+          </details>
+          <details class="reveal" style="--d:2">
+            <summary>What is Glow?</summary>
+            <p>Glow is what you earn for real-life habits: 1 Glow per focused minute, 10 Glow per 1,000 steps, and 5 Glow for quick check-ins. You spend it to unlock apps you’ve chosen to guard. It’s a points system inside the app, not money.</p>
+          </details>
+          <details class="reveal" style="--d:3">
+            <summary>Does Uplook block my apps completely?</summary>
+            <p>Only the apps you pick, and only as firmly as you want. Choose Gentle, Balanced or Firm. Guarded apps show a calm pause first, and you can unlock them with Glow whenever you decide it’s worth it.</p>
+          </details>
+          <details class="reveal" style="--d:4">
+            <summary>Can Uplook see which apps I use?</summary>
+            <p>No. Uplook uses Apple’s Screen Time frameworks, which hand the app sealed tokens instead of app names. Usage reports are drawn by iOS on your device, and nothing leaves your iPhone.</p>
+          </details>
+          <details class="reveal" style="--d:5">
+            <summary>Is Uplook free?</summary>
+            <p>Uplook Plus is an optional subscription, billed through your Apple Account. The yearly plan comes with a free trial where available. You can cancel anytime in Settings › Apple Account › Subscriptions.</p>
+          </details>
+          <details class="reveal" style="--d:6">
+            <summary>Which devices does it work on?</summary>
+            <p>iPhone with iOS 17 or later. Steps from Apple Watch count too, through Apple Health.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta scene" id="download" aria-labelledby="cta-title">
+      <div class="sky"></div>
+      <div class="sun"><span class="rays"></span></div>
+      <div class="ground">
+        <svg class="hill back" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 Q340 10 760 100 T1440 70 V320 H0Z"/></svg>
+        <svg class="hill front" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230 Q720 10 1440 230 V320 H0Z"/></svg>
+      </div>
+      <div class="cta-copy">
+        <img class="cta-icon" src="assets/img/app-icon.png" alt="" width="96" height="96" loading="lazy">
+        <h2 id="cta-title" class="section-title">Lucilla’s waiting for sunrise.</h2>
+        <p class="section-lede">Uplook is coming soon to the App Store for iPhone.</p>
+        <span class="btn btn-dark btn-store" aria-disabled="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"/></svg>
+          <span><small>Coming soon on the</small>App Store</span>
+        </span>
+      </div>
+      <img class="cta-lucilla" src="assets/img/lucilla-cheer.webp" alt="Lucilla cheering" width="520" height="587" loading="lazy">
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><img src="assets/img/app-icon.png" alt="" width="32" height="32"><span>Uplook</span></a>
+        <p>Look up. Your world lights up.</p>
+      </div>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="support.html">Support</a>
+        <a href="mailto:rotfreeapp@gmail.com">rotfreeapp@gmail.com</a>
+      </nav>
+    </div>
+    <p class="container copyright">© 2026 Mobirexa. Apple, iPhone, Apple Watch and App Store are trademarks of Apple Inc.</p>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
