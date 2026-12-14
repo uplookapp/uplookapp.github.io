@@ -84,8 +84,8 @@
     }
   }
 
-  // ---------- Hero: Lucilla says hi ----------
-  const stage = document.querySelector(".lucilla-stage");
+  // ---------- Hero: Lumi says hi ----------
+  const stage = document.querySelector(".lumi-stage");
   if (stage) {
     let timer;
     stage.addEventListener("click", () => {
