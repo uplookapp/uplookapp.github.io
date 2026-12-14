@@ -20,8 +20,14 @@
   document.querySelectorAll(".reveal, .tile").forEach((el) => revealIO.observe(el));
 
   const ctaIO = new IntersectionObserver((entries) => {
-    entries.forEach((e) => e.isIntersecting && e.target.classList.add("in"));
+    entries.forEach((e) => {
+      if (!e.isIntersecting || e.target.classList.contains("in")) return;
+      e.target.classList.add("in");
+      // She sleeps until the sun is up.
+      if (ctaLumi) setTimeout(() => ctaLumi.setMood("happy", { hops: true }), 1300);
+    });
   }, { threshold: 0.35 });
+  const ctaLumi = window.Lumi && Lumi.mount(document.querySelector(".cta-lumi"), { mood: "sleepy" });
   document.querySelectorAll(".cta").forEach((el) => ctaIO.observe(el));
 
   function countUp(el) {
@@ -86,6 +92,22 @@
 
   // ---------- Hero: Lumi says hi ----------
   const stage = document.querySelector(".lumi-stage");
+  const heroLumi = window.Lumi && Lumi.mount(stage);
+  if (heroLumi) {
+    // Once she is in full view, the phone lights up and she sits on it.
+    const arriveIO = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      arriveIO.disconnect();
+      setTimeout(() => { if (!stage.classList.contains("cheering")) heroLumi.setMood("guarding"); }, 1400);
+    }, { threshold: 0.8 });
+    arriveIO.observe(stage);
+    if (window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("pointermove", (e) => {
+        const r = stage.getBoundingClientRect();
+        heroLumi.lookAt((e.clientX - r.left - r.width / 2) / 420, (e.clientY - r.top - r.height * 0.35) / 320);
+      }, { passive: true });
+    }
+  }
   if (stage) {
     let timer;
     stage.addEventListener("click", () => {
@@ -94,7 +116,11 @@
       stage.classList.add("cheering");
       burst(stage.querySelector(".burst"), 16, 170);
       clearTimeout(timer);
-      timer = setTimeout(() => stage.classList.remove("cheering"), 1600);
+      if (heroLumi) heroLumi.setMood("happy");
+      timer = setTimeout(() => {
+        stage.classList.remove("cheering");
+        if (heroLumi) heroLumi.setMood("guarding");
+      }, heroLumi ? 2400 : 1600);
     });
   }
 
@@ -141,6 +167,12 @@
     return pts[pts.length - 1][1];
   };
 
+  // Her star goes out with the scrolling. At night the still with the phone in her paws takes over.
+  const storyMascot = story && story.querySelector(".story-mascot");
+  const storyLumi = window.Lumi && Lumi.mount(storyMascot);
+  if (storyLumi) poses[2].classList.add("still");
+  const STORY_MOODS = [["calm", 1], ["dim", 0.35], ["dim", 0], ["happy", 1]];
+
   let lastStep = -1;
   function renderStory() {
     if (!story) return;
@@ -167,6 +199,11 @@
     if (step !== lastStep) {
       poses.forEach((img) => img.classList.toggle("on", Number(img.dataset.pose) === step));
       captions.forEach((li) => li.classList.toggle("on", Number(li.dataset.step) === step));
+      if (storyLumi) {
+        storyMascot.classList.toggle("scrolling", step === 2);
+        storyLumi.setMood(STORY_MOODS[step][0]);
+        storyLumi.setGlow(STORY_MOODS[step][1]);
+      }
       if (step === 3 && lastStep === 2) burst(storyBurst, 22, 230);
       lastStep = step;
     }

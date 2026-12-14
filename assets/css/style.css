@@ -147,7 +147,7 @@ p { margin: 0; }
 .flower.f3 { left: 58%; bottom: 12%; }
 
 /* ---------- Hero ---------- */
-.hero { --lw: clamp(170px, 20vw, 290px); min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 120px 20px calc(var(--g) * .585 + var(--lw) * 1.13 + 24px); text-align: center; }
+.hero { --lw: clamp(170px, 20vw, 290px); min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 120px 20px calc(var(--g) * .585 + var(--lw) * 1.25 + 24px); text-align: center; }
 .hero-copy { position: relative; z-index: 2; max-width: 860px; }
 .eyebrow { font: 700 14px/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--honey-edge); margin-bottom: 16px; }
 .eyebrow.light { color: var(--honey); }
@@ -179,6 +179,14 @@ p { margin: 0; }
 .lumi-stage.cheering .lumi-cheer { opacity: 1; animation: jump .8s var(--spring); }
 .lumi-shadow { position: absolute; left: 50%; bottom: -2%; width: 62%; height: 9%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(rgba(40, 80, 30, .28), transparent 70%); animation: shadow 3.4s ease-in-out infinite; }
 .lumi-stage::after { content: ""; position: absolute; inset: 18% 14% 22%; border-radius: 50%; background: radial-gradient(rgba(255, 224, 120, .55), transparent 65%); z-index: -1; filter: blur(14px); animation: pulse 3.4s ease-in-out infinite; }
+
+/* The live puppet (lumi.js) draws over the still image, which stays for screen readers and as the fallback. */
+.lumi-live { position: absolute; max-width: none; pointer-events: none; }
+.is-live img:not(.pose), .is-live .lumi-shadow { opacity: 0 !important; animation: none; }
+.story-mascot.is-live .pose:not(.still) { opacity: 0; }
+.story-mascot .lumi-live { transition: opacity .35s ease; }
+.story-mascot.scrolling .lumi-live { opacity: 0; }
+.story-mascot .pose.still { transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite; }
 
 .burst { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; }
 .burst i { position: absolute; width: 18px; height: 18px; margin: -9px; background: var(--c, #F7C548); clip-path: path("M9 0c.8 5.2 3.8 8.2 9 9-5.2.8-8.2 3.8-9 9-.8-5.2-3.8-8.2-9-9 5.2-.8 8.2-3.8 9-9z"); animation: burst .9s var(--ease-out) forwards; }
@@ -443,7 +451,8 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border-radius
 .btn-store span { display: grid; font-size: 21px; line-height: 1.05; }
 .btn-store small { font: 600 11px/1.2 var(--text); opacity: .8; }
 .cta-lumi { position: absolute; left: 50%; bottom: calc(var(--g) * .5); width: var(--lw); transform: translate(-50%, 40%) scale(.6); opacity: 0; transition: transform 1.2s var(--spring) .6s, opacity .6s ease .6s; z-index: 1; }
-.cta.in .cta-lumi { transform: translate(-50%, 0) scale(1); opacity: 1; }
+.cta.in .cta-lumi, .cta-lumi.is-live { transform: translate(-50%, 0) scale(1); opacity: 1; }
+.cta-lumi img { display: block; width: 100%; }
 
 /* Footer */
 .footer { background: var(--navy); color: rgba(255, 255, 255, .8); padding: 56px 0 34px; }
@@ -485,6 +494,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border-radius
 @keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
 @keyframes twinkle { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(.7); filter: brightness(1.4); } }
 @keyframes bob { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-10px) scale(.985, 1.015); } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(.993, 1.014); } }
 @keyframes shadow { 0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; } 50% { transform: translateX(-50%) scale(.82); opacity: .7; } }
 @keyframes pulse { 0%, 100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
 @keyframes jump { 0% { transform: translateY(0) scale(1, 1); } 30% { transform: translateY(-34px) scale(.94, 1.08); } 60% { transform: translateY(0) scale(1.08, .92); } 100% { transform: translateY(0) scale(1); } }
